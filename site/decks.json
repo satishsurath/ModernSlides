@@ -1,4 +1,60 @@
 {
   "site": "https://slides.sati.sh",
-  "decks": []
+  "decks": [
+    {
+      "name": "agent-boundaries",
+      "title": "Trust Boundaries for Always-On Agents",
+      "author": "Satish Surath",
+      "date": "Dec 2026",
+      "theme": "photographic",
+      "slides": 5,
+      "bytes": 124652,
+      "sha256": "b6b77e92e35daa6c4e45d45b3ac3d6abfba85d4e18a96bd9f9ec7328506a8081",
+      "updated": "2026-12-15T21:22:43Z"
+    },
+    {
+      "name": "always-on-agents",
+      "title": "Always-On Agents",
+      "author": "Satish Surath",
+      "date": "Dec 2026",
+      "theme": "photographic",
+      "slides": 5,
+      "bytes": 148843,
+      "sha256": "933690f35e21fa8aa8d07257cf156fe202d92874df609214d744e7b5735159f3",
+      "updated": "2026-12-15T21:22:43Z"
+    },
+    {
+      "name": "system-evals",
+      "title": "Evaluating the Whole System",
+      "author": "Satish Surath",
+      "date": "Dec 2026",
+      "theme": "photographic",
+      "slides": 5,
+      "bytes": 169208,
+      "sha256": "238ec9e185abf024c50730c0aa4fd4d0bc56538f258bed3b5fac7d7d3cee8d54",
+      "updated": "2026-12-15T21:22:43Z"
+    },
+    {
+      "name": "use-case-evals",
+      "title": "Quality, Latency, and Price",
+      "author": "Satish Surath",
+      "date": "Dec 2026",
+      "theme": "photographic",
+      "slides": 5,
+      "bytes": 163667,
+      "sha256": "5580313ef5b9b54c14b8ed32bdf3518e085f709c0a969108e546a5048b239692",
+      "updated": "2026-12-15T21:22:43Z"
+    },
+    {
+      "name": "signals",
+      "title": "Signals",
+      "author": "Satish Surath",
+      "date": "Dec 2026",
+      "theme": "photographic",
+      "slides": 5,
+      "bytes": 105846,
+      "sha256": "f2414aca1b55ae38e018d160d194ac9afdb4e5306189b555a18a342aa7fd5294",
+      "updated": "2026-12-15T21:13:46Z"
+    }
+  ]
 }

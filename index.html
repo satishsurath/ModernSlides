@@ -547,6 +547,99 @@ button:disabled { cursor: not-allowed; opacity: .42; }
   --table-header-bg: #111; --table-header-color: #fff; --table-row-alt: #f3f4f6;
   --stage-decoration: linear-gradient(90deg, #d90429 0 .7cqw, transparent .7cqw);
 }
+.slide-frame.theme-photographic {
+  color-scheme: dark;
+  --base: 2.55cqw;
+  --bg: #141716;
+  --text: #fbf8ef;
+  --accent: #f3ad79;
+  --accent-2: #ded7cd;
+  --line: #454944;
+  --body-font: Inter, Helvetica, Arial, sans-serif;
+  --display-font: var(--body-font);
+  --sans-font: var(--body-font);
+  --body-leading: 1.3;
+  --title-weight: 700;
+  --title-align: left;
+  --title-leading: 1.04;
+  --title-letter-spacing: -.058em;
+  --title-border: 0;
+  --title-pad-bottom: 0;
+  --title-margin-bottom: 1.05cqw;
+  --flow-width: 100%;
+  --slide-pad-top: 8cqw;
+  --slide-pad-right: 7cqw;
+  --slide-pad-bottom: 7cqw;
+  --slide-pad-left: 7cqw;
+  --col-gap: 1.7cqw;
+  --footer-scale: .39;
+  --progress-height: .16cqw;
+}
+.slide-frame.theme-photographic.layout-statement { --title-scale: 2.68; }
+.photographic-light .slide-frame.theme-photographic {
+  color-scheme: light;
+  --bg: #f4f1e9;
+  --text: #212322;
+  --accent: #91451f;
+  --accent-2: #605a51;
+  --line: #cfc9bd;
+}
+.slide-frame.theme-photographic.background-full { --title-scale: 2.18; }
+.theme-photographic.background-full .slide-flow { width: 67%; margin-left: 0; }
+.theme-photographic.background-full .slide-background { background-size: cover; }
+.slide-frame.theme-photographic.background-full .slide-background::after {
+  background: linear-gradient(90deg, #0b0b0ced, #0b0b0c75 49%, transparent 76%),
+    linear-gradient(0deg, #0b0b0c9c, transparent 18%);
+}
+.photographic-light .theme-photographic.background-full .slide-background {
+  left: 65%;
+  background-position: 88% center;
+}
+.photographic-light .theme-photographic.background-full .slide-background::after { background: none; }
+.theme-photographic .slide-header {
+  top: 3.65cqw;
+  left: 7cqw;
+  width: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: .8cqw;
+  letter-spacing: .13em;
+  color: var(--accent);
+}
+.theme-photographic .slide-header::before {
+  content: "";
+  width: 1.65cqw;
+  height: .12cqw;
+  background: currentColor;
+}
+.theme-photographic .slide-footer { bottom: 2.65cqw; }
+.theme-photographic .slide-flow > .block-text { color: var(--accent-2); }
+.theme-photographic .block-columns {
+  flex: 0 0 auto;
+  align-items: stretch;
+  margin: 2.4cqw 0 0;
+}
+.theme-photographic .slide-column {
+  justify-content: flex-start;
+  padding-top: 1.15cqw;
+  border-top: .09cqw solid var(--line);
+}
+.theme-photographic .slide-column .column-icon {
+  flex: none;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  margin: .65cqw 0 1.3cqw -.3cqw;
+}
+.theme-photographic .slide-column .size-normal { font-weight: 650; font-size: calc(var(--u) * .82); }
+.theme-photographic .slide-column .size-small { margin-top: .45em; }
+.theme-photographic .block-quote {
+  margin: 1.8cqw 0 0;
+  padding: 0 0 0 1.4cqw;
+  background: transparent;
+}
+.theme-photographic .quote-text { font-size: calc(var(--u) * 1.17); }
+.theme-photographic .quote-source { margin-top: .7cqw; text-align: left; }
 .theme-modern-dark {
   --bg: #111317; --text: #e9edf2; --accent: #4d9cff; --accent-2: #9aa4b1; --line: #343a43;
   --body-font: Inter, sans-serif; --display-font: Lexend, sans-serif; --sans-font: Inter, sans-serif;
@@ -4669,6 +4762,27 @@ button:disabled { cursor: not-allowed; opacity: .42; }
   border-radius: 999px; background: rgba(0,0,0,.58); backdrop-filter: blur(8px);
 }
 #mobile-nav button { min-width: 2.5rem; min-height: 2.5rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; }
+#mobile-nav #light-toggle { position: relative; padding: 0; }
+#light-toggle svg { position: absolute; inset: 0; margin: auto; width: 1.25rem; height: 1.25rem; }
+#light-toggle .moon, .photographic-light #light-toggle .sun { display: none; }
+.photographic-light #light-toggle .moon { display: block; }
+#light-toggle:focus-visible { outline: 2px solid #f3ad79; outline-offset: 3px; }
+@media (min-width: 851px) and (pointer: fine) {
+  #mobile-nav:has(#light-toggle:not([hidden])) {
+    display: flex;
+    left: auto;
+    /* Keep the switch inside the 16:9 frame even with letterboxing. */
+    right: calc(max(0px, 50vw - 88.889vh) + 1.25rem);
+    bottom: calc(max(0px, 50vh - 28.125vw) + 1.25rem);
+    transform: none;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  #mobile-nav > :not(#light-toggle) { display: none; }
+  #mobile-nav #light-toggle { background: #181917ab; border: 1px solid #ffffff40; opacity: .7; }
+  #mobile-nav #light-toggle:is(:hover, :focus-visible) { opacity: 1; background: #181917e0; }
+}
 #mobile-status { color: #fff; font: 600 .8rem/1 var(--ui-mono); min-width: 4rem; text-align: center; }
 @media (pointer: coarse), (max-width: 850px) { body:not(.edit-mode) #mobile-nav { display: flex; } }
 /* Phone held upright: prep view - the slide stays at the top, speaker notes scroll beneath it. */
@@ -4681,6 +4795,12 @@ button:disabled { cursor: not-allowed; opacity: .42; }
   #mobile-notes a { color: #9cc8ff; }
   #mobile-notes .mobile-notes-label { margin: 0 0 .7rem; color: #8d8d8d; font: 700 .7rem/1 var(--ui-mono); letter-spacing: .14em; text-transform: uppercase; }
 }
+body.photographic-light #presentation-view,
+body.photographic-light #presentation-slot,
+body.photographic-light #mobile-notes { background: #e6e2d9; color: #212322; }
+.photographic-light #mobile-notes a { color: #91451f; }
+.photographic-light #mobile-notes .mobile-notes-label { color: #605a51; }
+.photographic-light #presentation-slot .slide-frame { box-shadow: none; }
 
 /* ---------- Editor ---------- */
 #editor-view {
@@ -5194,6 +5314,15 @@ body.edit-mode #presentation-view { visibility: hidden; pointer-events: none; }
     <button id="mobile-prev" type="button" aria-label="Previous">◀</button>
     <span id="mobile-status">1/1</span>
     <button id="mobile-next" type="button" aria-label="Next">▶</button>
+    <button id="light-toggle" type="button" aria-label="Light mode" aria-pressed="false" aria-keyshortcuts="l" title="Switch to light mode (L)" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </g>
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+      </svg>
+    </button>
   </nav>
 </div>
 
@@ -5388,6 +5517,7 @@ BigText: Appears on the second advance.
         <h3>Keyboard</h3>
         <pre>E   edit / present
 F   fullscreen
+L   light / dark mode (Photographic presentations)
 S   speaker window
 P   print slides
 N   print with notes
@@ -5504,6 +5634,7 @@ const THEME_IDS = [
   ['bringhurst', "Bringhurst"],
   ['calgary', "Calgary"],
   ['swiss-modern', "Swiss Modern"],
+  ['photographic', "Photographic"],
   ['modern-dark', "Modern Dark"],
   ['gradient', "Gradient"],
   ['japan-minimal', "Japan Minimal"],
@@ -7027,6 +7158,7 @@ function renderBlock(block, doc = document) {
     case 'image': {
       element = doc.createElement('figure');
       element.className = 'slide-block block-image';
+      if (block.src.startsWith('asset:icon-')) element.classList.add('column-icon');
       element.style.setProperty('--image-width', block.width || '100%');
       element.style.setProperty('--image-fit', block.fit || 'contain');
       element.style.setProperty('--image-focus', block.focus || 'center');
@@ -7435,6 +7567,8 @@ function refreshAllViews({scrollThumb = false, preserveLive = false} = {}) {
 function refreshPresentation({preserveLive = false} = {}) {
   const slide = currentSlide();
   if (!slide) return;
+  $('light-toggle').hidden = state.deck.meta.theme !== 'photographic';
+  if ($('light-toggle').hidden && document.body.classList.contains('photographic-light')) setPresentationLight(false);
   const slot = $('presentation-slot');
   const existing = slot.querySelector('.slide-frame');
   if (preserveLive && existing?.dataset.slideId === slide.id) {
@@ -7645,6 +7779,18 @@ function toggleFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
   else document.exitFullscreen?.();
 }
+function setPresentationLight(light) {
+  document.body.classList.toggle('photographic-light', light);
+  const button = $('light-toggle');
+  button.setAttribute('aria-pressed', String(light));
+  button.title = light ? 'Switch to dark mode (L)' : 'Switch to light mode (L)';
+  if (state.speakerWindow && !state.speakerWindow.closed) {
+    state.speakerWindow.document.body.classList.toggle('photographic-light', light);
+  }
+}
+function togglePresentationLight() {
+  setPresentationLight(!document.body.classList.contains('photographic-light'));
+}
 function nextStepOrSlide() {
   ensurePresentableCurrent();
   const slide = currentSlide();
@@ -7688,7 +7834,7 @@ function speakerDocumentHTML() {
 <link rel="stylesheet" href="${fontHref}"><style>${styles}</style>
 <script>window.MathJax={tex:{inlineMath:[[\"$\",\"$\"],[\"\\\\(\",\"\\\\)\"]],displayMath:[[\"$$\",\"$$\"],[\"\\\\[\",\"\\\\]\"]],processEscapes:true},startup:{typeset:false}};<\/script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"><\/script></head>
-<body class="speaker-body">
+<body class="speaker-body${document.body.classList.contains('photographic-light') ? ' photographic-light' : ''}">
 <section class="speaker-panel"><div class="speaker-label">Current</div><div id="speaker-current" class="speaker-slot"></div></section>
 <section class="speaker-panel"><div class="speaker-label">Next</div><div id="speaker-next" class="speaker-slot"></div></section>
 <section class="speaker-notes"><div id="speaker-note-text" class="speaker-note-text"></div><div class="speaker-tools"><div id="speaker-timer" class="speaker-timer">00:00</div><div class="speaker-buttons"><button onclick="opener.ModernSlidesAPI.previous()">Previous</button><button onclick="opener.ModernSlidesAPI.next()">Next</button><button onclick="opener.ModernSlidesAPI.resetTimer()">Reset</button></div></div></section>
@@ -9465,6 +9611,10 @@ function setupEvents() {
   });
   $('mobile-prev').addEventListener('click', previousStepOrSlide);
   $('mobile-next').addEventListener('click', nextStepOrSlide);
+  $('light-toggle').addEventListener('click', event => {
+    togglePresentationLight();
+    if (event.detail > 0) event.currentTarget.blur();
+  });
 
   document.addEventListener('keydown', event => {
     const modal = document.querySelector('.modal.open');
@@ -9483,9 +9633,14 @@ function setupEvents() {
     }
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (modal || inEditorField) return;
+    if (event.target === $('light-toggle') && event.key === ' ') return;
     const key = event.key.toLowerCase();
     if (key === 'e') { event.preventDefault(); toggleEdit(); }
     else if (key === 'f') { event.preventDefault(); toggleFullscreen(); }
+    else if (key === 'l' && !event.repeat && !state.editMode && !$('light-toggle').hidden) {
+      event.preventDefault();
+      togglePresentationLight();
+    }
     else if (key === 's') { event.preventDefault(); openSpeaker(); }
     else if (key === 'p') { event.preventDefault(); preparePrint(false); }
     else if (key === 'n') { event.preventDefault(); preparePrint(true); }
