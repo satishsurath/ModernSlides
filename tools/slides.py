@@ -271,6 +271,13 @@ def render_gallery(entries: list[dict], local: bool) -> str:
 """
 
 
+NOT_FOUND_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found · Slides</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 24px;color:#1c1c1a;background:#f7f6f2}
+@media (prefers-color-scheme:dark){body{color:#ecebe6;background:#141413}}a{color:inherit}</style></head>
+<body><h1>Not found</h1><p>That deck or page does not exist. <a href="/">See all published slides</a>.</p></body></html>
+"""
+
 HEADERS_FILE = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -301,10 +308,11 @@ def build_site() -> list[dict]:
                         for e in sorted(entries, key=lambda e: e["name"].lower()))
     write_atomic(SITE / "_redirects", redirects.encode())
     write_atomic(SITE / "_headers", HEADERS_FILE.encode())
+    write_atomic(SITE / "404.html", NOT_FOUND_PAGE.encode())
     return entries
 
 
-GENERATED = ["site/index.html", "site/decks.json", "site/_redirects", "site/_headers",
+GENERATED = ["site/index.html", "site/decks.json", "site/_redirects", "site/_headers", "site/404.html",
              "site/view/index.html", "site/view/style-gallery.html"]
 
 
