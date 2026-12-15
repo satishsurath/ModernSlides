@@ -2,6 +2,8 @@
   "site": "https://slides.sati.sh",
   "decks": [
     {
+      "cover": "/view/agent-boundaries/cover.webp",
+      "description": "How much access does a personal agent need to do its job?",
       "name": "agent-boundaries",
       "title": "Trust Boundaries for Always-On Agents",
       "author": "Satish Surath",
@@ -13,6 +15,8 @@
       "updated": "2026-12-15T21:22:43Z"
     },
     {
+      "cover": "/view/always-on-agents/cover.webp",
+      "description": "When should an AI assistant speak up, and when should it stay quiet?",
       "name": "always-on-agents",
       "title": "Always-On Agents",
       "author": "Satish Surath",
@@ -24,6 +28,8 @@
       "updated": "2026-12-15T21:22:43Z"
     },
     {
+      "cover": "/view/system-evals/cover.webp",
+      "description": "How tools, prompts, and infrastructure shape a model\u2019s performance.",
       "name": "system-evals",
       "title": "Evaluating the Whole System",
       "author": "Satish Surath",
@@ -35,6 +41,8 @@
       "updated": "2026-12-15T21:22:43Z"
     },
     {
+      "cover": "/view/use-case-evals/cover.webp",
+      "description": "Choosing a model for the person waiting for a response.",
       "name": "use-case-evals",
       "title": "Quality, Latency, and Price",
       "author": "Satish Surath",
@@ -46,6 +54,8 @@
       "updated": "2026-12-15T21:22:43Z"
     },
     {
+      "cover": "/view/signals/cover.webp",
+      "description": "Who sent a message, how quickly you read it, and what you reply to can tell an AI where to focus.",
       "name": "signals",
       "title": "Signals",
       "author": "Satish Surath",

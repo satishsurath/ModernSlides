@@ -1,35 +1,117 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Slides · Satish Surath</title>
-<meta name="description" content="Published slide decks by Satish Surath.">
-<style>
-:root{--bg:#f7f6f2;--fg:#1c1c1a;--muted:#6b6a64;--card:#fff;--line:#e4e2da;--accent:#2f5d50}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#9a9890;--card:#1d1d1b;--line:#2c2b28;--accent:#8cc7b3}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Inter",system-ui,-apple-system,sans-serif}
-header{max-width:1080px;margin:0 auto;padding:56px 24px 24px}h1{font-size:32px;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--muted);margin:0}.bar{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
-input[type=search]{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
-main{max-width:1080px;margin:0 auto;padding:8px 24px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.card h2{font-size:19px;margin:0;line-height:1.3}.card h2 a{color:inherit;text-decoration:none}.card h2 a:hover{color:var(--accent)}
-.meta{color:var(--muted);font-size:14px}.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:14px;background:transparent;cursor:pointer;font-family:inherit}
-.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.btn.primary:hover{opacity:.9;color:var(--bg)}.empty{color:var(--muted);grid-column:1/-1;padding:40px 0}
-.local{background:#fff4d6;color:#5a4300;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:14px}
-@media (prefers-color-scheme:dark){.local{background:#3a3014;color:#f3dc9a}}
-code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-</style></head>
-<body><header><h1>Slides</h1><p class="sub">5 published decks</p>
-<div class="bar"><input id="q" type="search" placeholder="Search decks" aria-label="Search decks"></div></header>
-<main><article class="card" data-search="trust boundaries for always-on agents agent-boundaries satish surath dec 2026"><h2><a href="/view/?deck=agent-boundaries">Trust Boundaries for Always-On Agents</a></h2><div class="meta">Satish Surath · Dec 2026</div><div class="meta">5 slides · updated Dec 15, 2026 · <code>/agent-boundaries</code></div><div class="actions"><a class="btn primary" href="/view/?deck=agent-boundaries">Present</a><button class="btn" type="button" data-copy="https://slides.sati.sh/agent-boundaries">Copy link</button></div></article><article class="card" data-search="always-on agents always-on-agents satish surath dec 2026"><h2><a href="/view/?deck=always-on-agents">Always-On Agents</a></h2><div class="meta">Satish Surath · Dec 2026</div><div class="meta">5 slides · updated Dec 15, 2026 · <code>/always-on-agents</code></div><div class="actions"><a class="btn primary" href="/view/?deck=always-on-agents">Present</a><button class="btn" type="button" data-copy="https://slides.sati.sh/always-on-agents">Copy link</button></div></article><article class="card" data-search="evaluating the whole system system-evals satish surath dec 2026"><h2><a href="/view/?deck=system-evals">Evaluating the Whole System</a></h2><div class="meta">Satish Surath · Dec 2026</div><div class="meta">5 slides · updated Dec 15, 2026 · <code>/system-evals</code></div><div class="actions"><a class="btn primary" href="/view/?deck=system-evals">Present</a><button class="btn" type="button" data-copy="https://slides.sati.sh/system-evals">Copy link</button></div></article><article class="card" data-search="quality, latency, and price use-case-evals satish surath dec 2026"><h2><a href="/view/?deck=use-case-evals">Quality, Latency, and Price</a></h2><div class="meta">Satish Surath · Dec 2026</div><div class="meta">5 slides · updated Dec 15, 2026 · <code>/use-case-evals</code></div><div class="actions"><a class="btn primary" href="/view/?deck=use-case-evals">Present</a><button class="btn" type="button" data-copy="https://slides.sati.sh/use-case-evals">Copy link</button></div></article><article class="card" data-search="signals signals satish surath dec 2026"><h2><a href="/view/?deck=signals">Signals</a></h2><div class="meta">Satish Surath · Dec 2026</div><div class="meta">5 slides · updated Dec 15, 2026 · <code>/signals</code></div><div class="actions"><a class="btn primary" href="/view/?deck=signals">Present</a><button class="btn" type="button" data-copy="https://slides.sati.sh/signals">Copy link</button></div></article></main><script>
-const q = document.getElementById('q');
-q && q.addEventListener('input', () => {
-  const term = q.value.trim().toLowerCase();
-  document.querySelectorAll('.card').forEach(c => { c.hidden = term && !c.dataset.search.includes(term); });
-});
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy link', 1200); } catch {}
-}));
-</script></body></html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Slides by Satish Surath</title>
+<meta name="description" content="Explore Satish Surath’s short slide decks on personal AI, always-on agents, trust boundaries, and evaluating AI systems in practice.">
+<meta name="theme-color" content="#111312">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/gallery.css">
+<link rel="canonical" href="https://slides.sati.sh/">
+<meta name="author" content="Satish Surath">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satish Surath">
+<meta property="og:url" content="https://slides.sati.sh/">
+<meta property="og:title" content="AI Slides by Satish Surath">
+<meta property="og:description" content="Explore Satish Surath’s short slide decks on personal AI, always-on agents, trust boundaries, and evaluating AI systems in practice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Slides by Satish Surath">
+<meta name="twitter:description" content="Explore Satish Surath’s short slide decks on personal AI, always-on agents, trust boundaries, and evaluating AI systems in practice.">
+<meta property="og:image" content="https://slides.sati.sh/view/signals/cover.webp">
+<meta property="og:image:alt" content="Cover of Signals by Satish Surath">
+<meta name="twitter:image" content="https://slides.sati.sh/view/signals/cover.webp">
+<meta name="twitter:image:alt" content="Cover of Signals by Satish Surath">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "AI Slides by Satish Surath", "url": "https://slides.sati.sh/", "description": "Explore Satish Surath’s short slide decks on personal AI, always-on agents, trust boundaries, and evaluating AI systems in practice.", "author": {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 5, "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "PresentationDigitalDocument", "name": "Signals", "url": "https://slides.sati.sh/signals", "description": "Who sent a message, how quickly you read it, and what you reply to can tell an AI where to focus.", "dateModified": "2026-12-15T21:13:46Z", "author": {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}, "image": "https://slides.sati.sh/view/signals/cover.webp"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "PresentationDigitalDocument", "name": "Always-On Agents", "url": "https://slides.sati.sh/always-on-agents", "description": "When should an AI assistant speak up, and when should it stay quiet?", "dateModified": "2026-12-15T21:22:43Z", "author": {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}, "image": "https://slides.sati.sh/view/always-on-agents/cover.webp"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "PresentationDigitalDocument", "name": "Trust Boundaries for Always-On Agents", "url": "https://slides.sati.sh/agent-boundaries", "description": "How much access does a personal agent need to do its job?", "dateModified": "2026-12-15T21:22:43Z", "author": {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}, "image": "https://slides.sati.sh/view/agent-boundaries/cover.webp"}}, {"@type": "ListItem", "position": 4, "item": {"@type": "PresentationDigitalDocument", "name": "Evaluating the Whole System", "url": "https://slides.sati.sh/system-evals", "description": "How tools, prompts, and infrastructure shape a model’s performance.", "dateModified": "2026-12-15T21:22:43Z", "author": {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}, "image": "https://slides.sati.sh/view/system-evals/cover.webp"}}, {"@type": "ListItem", "position": 5, "item": {"@type": "PresentationDigitalDocument", "name": "Quality, Latency, and Price", "url": "https://slides.sati.sh/use-case-evals", "description": "Choosing a model for the person waiting for a response.", "dateModified": "2026-12-15T21:22:43Z", "author": {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}, "image": "https://slides.sati.sh/view/use-case-evals/cover.webp"}}]}}</script>
+<script type="module" src="/assets/analytics.js"></script>
+<script defer src="/assets/gallery.js"></script>
+</head><body>
+<header>
+  <div class="wrap mast">
+    <h1><img src="/assets/mark.svg" width="32" height="32" alt="">Slides <span>by <a href="https://sati.sh/">Satish Surath</a></span></h1>
+    <label class="search" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input id="q" type="search" aria-label="Search decks" placeholder="Search decks" autocomplete="off"><kbd>/</kbd></label>
+    <a class="home" href="https://sati.sh/">sati.sh <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+
+  <article class="deck feature" data-slug="signals" data-author="Satish Surath">
+      <div class="art"><img src="/view/signals/cover.webp" width="1280" height="720" alt="" fetchpriority="high"></div>
+      <div class="detail">
+        <p class="eyebrow">Featured deck</p>
+        <h2><a class="open" href="/signals">Signals</a></h2>
+        <p class="summary">Who sent a message, how quickly you read it, and what you reply to can tell an AI where to focus.</p>
+        <div class="controls">
+          <span class="cta">View deck <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          <button type="button" class="share" data-copy="https://slides.sati.sh/signals" aria-label="Copy link to Signals" title="Copy link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6M11 6l1.5-1.5a5 5 0 0 1 7 7L18 13M6 11l-1.5 1.5a5 5 0 0 0 7 7L13 18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+          <span class="meta"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8"/></svg>5 slides<span>·</span>Dec 2026</span>
+        </div>
+
+      </div>
+    </article>
+  <section aria-labelledby="more" >
+    <h2 id="more">More decks</h2>
+    <div class="grid"><article class="deck tile" data-slug="always-on-agents" data-author="Satish Surath">
+      <div class="art"><img src="/view/always-on-agents/cover.webp" width="1280" height="720" alt="" decoding="async"></div>
+      <div class="detail">
+
+        <h3><a class="open" href="/always-on-agents">Always-On Agents</a></h3>
+        <p class="summary">When should an AI assistant speak up, and when should it stay quiet?</p>
+        <div class="controls">
+
+          <button type="button" class="share" data-copy="https://slides.sati.sh/always-on-agents" aria-label="Copy link to Always-On Agents" title="Copy link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6M11 6l1.5-1.5a5 5 0 0 1 7 7L18 13M6 11l-1.5 1.5a5 5 0 0 0 7 7L13 18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+          <span class="meta"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8"/></svg>5 slides<span>·</span>Dec 2026</span>
+        </div>
+
+      </div>
+    </article>
+<article class="deck tile" data-slug="agent-boundaries" data-author="Satish Surath">
+      <div class="art"><img src="/view/agent-boundaries/cover.webp" width="1280" height="720" alt="" decoding="async"></div>
+      <div class="detail">
+
+        <h3><a class="open" href="/agent-boundaries">Trust Boundaries for Always-On Agents</a></h3>
+        <p class="summary">How much access does a personal agent need to do its job?</p>
+        <div class="controls">
+
+          <button type="button" class="share" data-copy="https://slides.sati.sh/agent-boundaries" aria-label="Copy link to Trust Boundaries for Always-On Agents" title="Copy link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6M11 6l1.5-1.5a5 5 0 0 1 7 7L18 13M6 11l-1.5 1.5a5 5 0 0 0 7 7L13 18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+          <span class="meta"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8"/></svg>5 slides<span>·</span>Dec 2026</span>
+        </div>
+
+      </div>
+    </article>
+<article class="deck tile" data-slug="system-evals" data-author="Satish Surath">
+      <div class="art"><img src="/view/system-evals/cover.webp" width="1280" height="720" alt="" decoding="async"></div>
+      <div class="detail">
+
+        <h3><a class="open" href="/system-evals">Evaluating the Whole System</a></h3>
+        <p class="summary">How tools, prompts, and infrastructure shape a model’s performance.</p>
+        <div class="controls">
+
+          <button type="button" class="share" data-copy="https://slides.sati.sh/system-evals" aria-label="Copy link to Evaluating the Whole System" title="Copy link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6M11 6l1.5-1.5a5 5 0 0 1 7 7L18 13M6 11l-1.5 1.5a5 5 0 0 0 7 7L13 18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+          <span class="meta"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8"/></svg>5 slides<span>·</span>Dec 2026</span>
+        </div>
+
+      </div>
+    </article>
+<article class="deck tile" data-slug="use-case-evals" data-author="Satish Surath">
+      <div class="art"><img src="/view/use-case-evals/cover.webp" width="1280" height="720" alt="" decoding="async"></div>
+      <div class="detail">
+
+        <h3><a class="open" href="/use-case-evals">Quality, Latency, and Price</a></h3>
+        <p class="summary">Choosing a model for the person waiting for a response.</p>
+        <div class="controls">
+
+          <button type="button" class="share" data-copy="https://slides.sati.sh/use-case-evals" aria-label="Copy link to Quality, Latency, and Price" title="Copy link"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6M11 6l1.5-1.5a5 5 0 0 1 7 7L18 13M6 11l-1.5 1.5a5 5 0 0 0 7 7L13 18"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+          <span class="meta"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8"/></svg>5 slides<span>·</span>Dec 2026</span>
+        </div>
+
+      </div>
+    </article></div>
+  </section>
+  <p class="empty" hidden>No decks published yet.</p>
+  <div id="no-results" hidden><p>No decks match your search.</p><button type="button" id="reset">Clear search</button></div>
+  <div id="status" role="status"></div>
+</main>
+<footer class="wrap"><span>© 2026 Satish Surath</span>
+<nav aria-label="More from Satish"><a href="https://sati.sh/writing/">Writing <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="https://sati.sh/#about">About <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></footer>
+</body></html>

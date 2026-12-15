@@ -18,6 +18,8 @@ Only the Python standard library is used.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import hashlib
 import html
 import json
@@ -46,7 +48,6 @@ STYLE_SRC = ROOT / "style-gallery.html"
 MANIFEST = SITE / "decks.json"
 
 PUBLIC_ORIGIN = "https://slides.sati.sh"
-SITE_TITLE = "Slides · Satish Surath"
 DEPLOY_BRANCH = "main"
 DEFAULT_PORT = 8765
 # Cloudflare Pages rejects single files over 25 MiB.
@@ -120,7 +121,36 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def build_manifest() -> list[dict]:
+COVER_TYPES = {"image/webp": ("webp", b"RIFF"), "image/jpeg": ("jpg", b"\xff\xd8"), "image/png": ("png", b"\x89PNG")}
+
+
+def opening_cover(deck: dict, slides: list[dict]) -> tuple[str, bytes] | None:
+    opening = next((s for s in slides if isinstance(s, dict) and not s.get("hidden")), {})
+    background = opening.get("background")
+    source = (background.get("src") if isinstance(background, dict) else None) or next(
+        (b.get("src") for b in opening.get("blocks", []) if isinstance(b, dict) and b.get("type") == "image"), "")
+    if not isinstance(source, str):
+        return None
+    if source.startswith("asset:"):
+        assets = deck.get("assets")
+        asset = assets.get(source[6:]) if isinstance(assets, dict) else None
+        if not isinstance(asset, dict) or not isinstance(asset.get("data"), str):
+            return None
+        source = asset["data"]
+    prefix, _, data = source.partition(",")
+    for mime, (extension, signature) in COVER_TYPES.items():
+        if prefix != f"data:{mime};base64":
+            continue
+        try:
+            image = base64.b64decode(data, validate=True)
+        except (ValueError, binascii.Error):
+            return None
+        if image.startswith(signature) and (extension != "webp" or image[8:12] == b"WEBP"):
+            return f"cover.{extension}", image
+    return None
+
+
+def build_manifest(*, write_covers: bool = False) -> list[dict]:
     previous = load_manifest()
     entries = []
     for name in discover_decks():
@@ -133,7 +163,28 @@ def build_manifest() -> list[dict]:
         meta = deck.get("meta") or {}
         slides = deck.get("slides") or []
         old = previous.get(name, {})
+        cover = opening_cover(deck, slides)
+        cover_url = f"/view/{name}/{cover[0]}" if cover else ""
+        if write_covers:
+            folder = deck_path(name).parent
+            if cover:
+                write_atomic(folder / cover[0], cover[1])
+            # Only retire a previous cover this publisher generated for this deck.
+            previous_cover = old.get("cover")
+            if previous_cover and previous_cover != cover_url:
+                for ext, _ in COVER_TYPES.values():
+                    if previous_cover == f"/view/{name}/cover.{ext}":
+                        (folder / f"cover.{ext}").unlink(missing_ok=True)
+        description = COLLECTION.get(name, "")
+        if not description:
+            opening = next((s for s in slides if isinstance(s, dict) and not s.get("hidden")), {})
+            description = next((str(b["content"]) for b in opening.get("blocks", [])
+                                if isinstance(b, dict) and b.get("type") == "title" and b.get("content")), "")
+            if description == meta.get("title"):
+                description = ""
         entries.append({
+            "cover": cover_url,
+            "description": description,
             "name": name,
             "title": str(meta.get("title") or name),
             "author": str(meta.get("author") or ""),
@@ -189,85 +240,171 @@ def render_editor(local: bool) -> str:
     return inject_head(source, LOCAL_EDITOR_SNIPPET if local else PUBLIC_EDITOR_SNIPPET)
 
 
-GALLERY_CSS = """
-:root{--bg:#f7f6f2;--fg:#1c1c1a;--muted:#6b6a64;--card:#fff;--line:#e4e2da;--accent:#2f5d50}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#9a9890;--card:#1d1d1b;--line:#2c2b28;--accent:#8cc7b3}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Inter",system-ui,-apple-system,sans-serif}
-header{max-width:1080px;margin:0 auto;padding:56px 24px 24px}h1{font-size:32px;margin:0 0 4px;letter-spacing:-.02em}
-.sub{color:var(--muted);margin:0}.bar{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
-input[type=search]{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
-main{max-width:1080px;margin:0 auto;padding:8px 24px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
-.card h2{font-size:19px;margin:0;line-height:1.3}.card h2 a{color:inherit;text-decoration:none}.card h2 a:hover{color:var(--accent)}
-.meta{color:var(--muted);font-size:14px}.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:14px;background:transparent;cursor:pointer;font-family:inherit}
-.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.btn.primary:hover{opacity:.9;color:var(--bg)}.empty{color:var(--muted);grid-column:1/-1;padding:40px 0}
-.local{background:#fff4d6;color:#5a4300;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:14px}
-@media (prefers-color-scheme:dark){.local{background:#3a3014;color:#f3dc9a}}
-code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
-"""
-
-GALLERY_JS = """
-const q = document.getElementById('q');
-q && q.addEventListener('input', () => {
-  const term = q.value.trim().toLowerCase();
-  document.querySelectorAll('.card').forEach(c => { c.hidden = term && !c.dataset.search.includes(term); });
-});
-document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy link', 1200); } catch {}
-}));
-"""
+# The gallery is generated as readable HTML. Artwork comes from the deck itself.
+COLLECTION = {
+    "signals": "Who sent a message, how quickly you read it, and what you reply to can tell an AI where to focus.",
+    "always-on-agents": "When should an AI assistant speak up, and when should it stay quiet?",
+    "agent-boundaries": "How much access does a personal agent need to do its job?",
+    "system-evals": "How tools, prompts, and infrastructure shape a model’s performance.",
+    "use-case-evals": "Choosing a model for the person waiting for a response.",
+}
+DESCRIPTION = "Explore Satish Surath’s short slide decks on personal AI, always-on agents, trust boundaries, and evaluating AI systems in practice."
+ICONS = {
+    "link": '<path d="m9 15 6-6M11 6l1.5-1.5a5 5 0 0 1 7 7L18 13M6 11l-1.5 1.5a5 5 0 0 0 7 7L13 18"/>',
+    "check": '<path d="m4 12 5 5L20 6"/>',
+    "arrow": '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+    "external": '<path d="M5 19 19 5M6 5h13v13"/>',
+    "search": '<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
+    "slides": '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M5 5h14M8 2h8"/>',
+}
 
 
-def fmt_date(iso: str) -> str:
-    try:
-        return datetime.fromisoformat(iso.replace("Z", "+00:00")).strftime("%b %-d, %Y")
-    except ValueError:
-        return iso
+def icon(key: str) -> str:
+    return (f'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[key]}</svg>')
+
+
+def render_deck(entry: dict, featured: bool, local: bool) -> str:
+    name = entry["name"]
+    title = html.escape(entry["title"])
+    summary = html.escape(entry["description"])
+    count = entry["slides"]
+    length = f"{count} slide{'s' if count != 1 else ''}"
+    date = html.escape(entry["date"] or entry["updated"][:10])
+    author = html.escape(entry["author"])
+    url = f"/view/?deck={name}" if local else f"/{name}"
+    image = ""
+    if entry.get("cover"):
+        priority = 'fetchpriority="high"' if featured else 'decoding="async"'
+        image = f'<img src="{entry["cover"]}" width="1280" height="720" alt="" {priority}>'
+    share = (f'<button type="button" class="share" data-copy="{PUBLIC_ORIGIN}/{name}" '
+             f'aria-label="Copy link to {title}" title="Copy link">{icon("link")}{icon("check")}</button>')
+    actions = (f'<div class="local-actions"><a href="{url}&amp;edit=1">Edit</a>'
+               f'<a href="{PUBLIC_ORIGIN}/{name}" target="_blank" rel="noopener">Live ↗</a></div>') if local else ""
+    heading = "h2" if featured else "h3"
+    byline = f" · {author}" if author and author != "Satish Surath" else ""
+    return f"""<article class="deck {'feature' if featured else 'tile'}" data-slug="{name}" data-author="{author}">
+      <div class="art">{image}</div>
+      <div class="detail">
+        {'<p class="eyebrow">Featured deck</p>' if featured else ''}
+        <{heading}><a class="open" href="{url}">{title}</a></{heading}>
+        <p class="summary">{summary}</p>
+        <div class="controls">
+          {f'<span class="cta">View deck {icon("arrow")}</span>' if featured else ''}
+          {share}
+          <span class="meta">{icon("slides")}{length}<span>·</span>{date}{byline}</span>
+        </div>
+        {actions}
+      </div>
+    </article>"""
 
 
 def render_gallery(entries: list[dict], local: bool) -> str:
-    esc = html.escape
-    cards = []
-    for e in entries:
-        name = e["name"]
-        present = f"/view/?deck={name}"
-        bits = [b for b in (e.get("author"), e.get("date")) if b]
-        meta_line = " · ".join(esc(b) for b in bits)
-        detail = f'{e["slides"]} slide{"s" if e["slides"] != 1 else ""} · updated {esc(fmt_date(e["updated"]))}'
-        actions = [f'<a class="btn primary" href="{present}">Present</a>']
-        if local:
-            actions.append(f'<a class="btn" href="/view/?deck={name}&amp;edit=1">Edit</a>')
-            actions.append(f'<a class="btn" href="{PUBLIC_ORIGIN}/{name}" target="_blank" rel="noopener">Live ↗</a>')
-        else:
-            actions.append(f'<button class="btn" type="button" data-copy="{PUBLIC_ORIGIN}/{name}">Copy link</button>')
-        search = esc(f'{e["title"]} {name} {e.get("author", "")} {e.get("date", "")}'.lower())
-        cards.append(
-            f'<article class="card" data-search="{search}">'
-            f'<h2><a href="{present}">{esc(e["title"])}</a></h2>'
-            + (f'<div class="meta">{meta_line}</div>' if meta_line else "")
-            + f'<div class="meta">{detail} · <code>/{esc(name)}</code></div>'
-            f'<div class="actions">{"".join(actions)}</div></article>'
-        )
-    if not cards:
-        cards.append('<p class="empty">No published decks yet.</p>')
-    local_note = ""
-    tools = ""
-    if local:
-        local_note = ('<div class="local">Local publisher — Edit opens a deck in the editor; the cloud '
-                      f'Publish button pushes it to <a href="{PUBLIC_ORIGIN}">{PUBLIC_ORIGIN[8:]}</a>.</div>')
-        tools = '<a class="btn primary" href="/view/?edit=1">Open editor</a>'
-    title = SITE_TITLE + (" (local)" if local else "")
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>
-<meta name="description" content="Published slide decks by Satish Surath.">
-<style>{GALLERY_CSS}</style></head>
-<body><header><h1>Slides</h1><p class="sub">{len(entries)} published deck{"s" if len(entries) != 1 else ""}</p>
-{local_note}<div class="bar"><input id="q" type="search" placeholder="Search decks" aria-label="Search decks">{tools}</div></header>
-<main>{"".join(cards)}</main><script>{GALLERY_JS}</script></body></html>
+    # Feature Signals while available. A newly published collection also works without it.
+    by_name = {e["name"]: e for e in entries}
+    featured = by_name.get("signals") or next(iter(entries), None)
+    rest = [e for e in entries if e != featured]
+    order = list(COLLECTION)
+    rest.sort(key=lambda e: order.index(e["name"]) if e["name"] in COLLECTION else -1)
+    decks = [featured, *rest] if featured else []
+    hero = render_deck(featured, True, local) if featured else ""
+    cards = "\n".join(render_deck(e, False, local) for e in rest)
+    collection_url = PUBLIC_ORIGIN + "/"
+    title = "AI Slides by Satish Surath"
+    metadata = '<meta name="robots" content="noindex">'
+    tools = '<aside class="publisher">Local publisher <a href="/view/?edit=1">Open editor ↗</a></aside>'
+    if not local:
+        tools = ""
+        author = {"@type": "Person", "name": "Satish Surath", "url": "https://sati.sh/"}
+        items = []
+        for i, entry in enumerate(decks, 1):
+            deck = {
+                "@type": "PresentationDigitalDocument", "name": entry["title"],
+                "url": f'{PUBLIC_ORIGIN}/{entry["name"]}', "description": entry["description"],
+                "dateModified": entry["updated"],
+                "author": author if entry["author"] == author["name"] else {"@type": "Person", "name": entry["author"] or author["name"]},
+            }
+            if entry.get("cover"):
+                deck["image"] = PUBLIC_ORIGIN + entry["cover"]
+            items.append({"@type": "ListItem", "position": i, "item": deck})
+        schema = {
+            "@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+            "url": collection_url, "description": DESCRIPTION, "author": author,
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
+        }
+        structured = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+        social_image = ""
+        if featured and featured.get("cover"):
+            image_url = PUBLIC_ORIGIN + featured["cover"]
+            alt = html.escape(f'Cover of {featured["title"]} by {featured["author"]}')
+            social_image = f"""<meta property="og:image" content="{image_url}">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:image" content="{image_url}">
+<meta name="twitter:image:alt" content="{alt}">"""
+        metadata = f"""<link rel="canonical" href="{collection_url}">
+<meta name="author" content="Satish Surath">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Satish Surath">
+<meta property="og:url" content="{collection_url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{DESCRIPTION}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{DESCRIPTION}">
+{social_image}
+<script type="application/ld+json">{structured}</script>
+<script type="module" src="/assets/analytics.js"></script>"""
+    page = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}{' · Local' if local else ''}</title>
+<meta name="description" content="{DESCRIPTION}">
+<meta name="theme-color" content="#111312">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="stylesheet" href="/assets/gallery.css">
+{metadata}
+<script defer src="/assets/gallery.js"></script>
+</head><body>
+<header>
+  <div class="wrap mast">
+    <h1><img src="/assets/mark.svg" width="32" height="32" alt="">Slides <span>by <a href="https://sati.sh/">Satish Surath</a></span></h1>
+    <label class="search" hidden>{icon("search")}<input id="q" type="search" aria-label="Search decks" placeholder="Search decks" autocomplete="off"><kbd>/</kbd></label>
+    <a class="home" href="https://sati.sh/">sati.sh {icon("external")}</a>
+  </div>
+</header>
+<main class="wrap">
+  {tools}
+  {hero}
+  <section aria-labelledby="more" {'hidden' if not rest else ''}>
+    <h2 id="more">More decks</h2>
+    <div class="grid">{cards}</div>
+  </section>
+  <p class="empty" {'hidden' if decks else ''}>No decks published yet.</p>
+  <div id="no-results" hidden><p>No decks match your search.</p><button type="button" id="reset">Clear search</button></div>
+  <div id="status" role="status"></div>
+</main>
+<footer class="wrap"><span>© {datetime.now(timezone.utc).year} Satish Surath</span>
+<nav aria-label="More from Satish"><a href="https://sati.sh/writing/">Writing {icon("external")}</a>
+<a href="https://sati.sh/#about">About {icon("external")}</a></nav></footer>
+</body></html>
+"""
+    return "\n".join(line.rstrip() for line in page.splitlines()) + "\n"
+
+
+def render_sitemap(entries: list[dict]) -> str:
+    images = "\n".join(
+        f'    <image:image><image:loc>{PUBLIC_ORIGIN}{e["cover"]}</image:loc></image:image>'
+        for e in entries if e.get("cover")
+    )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>{PUBLIC_ORIGIN}/</loc>
+{images}
+  </url>
+</urlset>
 """
 
 
@@ -299,9 +436,10 @@ def write_atomic(path: Path, data: bytes) -> None:
 
 def build_site() -> list[dict]:
     """Regenerate every generated file in site/. Decks themselves are never touched."""
-    entries = build_manifest()
+    entries = build_manifest(write_covers=True)
     write_atomic(MANIFEST, (json.dumps({"site": PUBLIC_ORIGIN, "decks": entries}, indent=2) + "\n").encode())
     write_atomic(SITE / "index.html", render_gallery(entries, local=False).encode())
+    write_atomic(SITE / "sitemap.xml", render_sitemap(entries).encode())
     write_atomic(VIEW / "index.html", render_editor(local=False).encode())
     write_atomic(VIEW / "style-gallery.html", STYLE_SRC.read_bytes())
     redirects = "".join(f"/{e['name']} /view/?deck={e['name']} 302\n/{e['name']}/ /view/?deck={e['name']} 302\n"
@@ -313,7 +451,7 @@ def build_site() -> list[dict]:
 
 
 GENERATED = ["site/index.html", "site/decks.json", "site/_redirects", "site/_headers", "site/404.html",
-             "site/view/index.html", "site/view/style-gallery.html"]
+             "site/sitemap.xml", "site/view/index.html", "site/view/style-gallery.html"]
 
 
 # --------------------------------------------------------------------------- git
@@ -426,6 +564,16 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(urlsplit(self.path).path)
         if path in ("/", "/index.html"):
             return self._send(200, render_gallery(build_manifest(), local=True).encode(), "text/html; charset=utf-8")
+        if path in ("/assets/gallery.css", "/assets/gallery.js", "/assets/mark.svg"):
+            asset = SITE / path.lstrip("/")
+            mime = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml"}[asset.suffix]
+            return self._send(200, asset.read_bytes(), mime)
+        cover = re.fullmatch(r"/view/([A-Za-z0-9_-]+)/cover\.(webp|jpg|png)", path)
+        if cover and cover[1] in discover_decks():
+            file = deck_path(cover[1]).parent / f"cover.{cover[2]}"
+            if file.is_file() and not file.is_symlink():
+                mime = next(m for m, (ext, _) in COVER_TYPES.items() if ext == cover[2])
+                return self._send(200, file.read_bytes(), mime)
         if path == "/view":
             return self._send(308, b"", "text/plain", {"Location": "/view/" + ("?" + urlsplit(self.path).query if urlsplit(self.path).query else "")})
         if path in ("/view/", "/view/index.html"):
