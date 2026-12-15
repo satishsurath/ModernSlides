@@ -1,16 +1,4 @@
 {
   "site": "https://slides.sati.sh",
-  "decks": [
-    {
-      "name": "smoke-test",
-      "title": "Publishing smoke test",
-      "author": "slides.sati.sh",
-      "date": "",
-      "theme": "",
-      "slides": 1,
-      "bytes": 187,
-      "sha256": "74ed008b6db8f23091a6cb122c2236a92321f43f6d01297f017dc0de5f172260",
-      "updated": "2026-12-15T13:12:54Z"
-    }
-  ]
+  "decks": []
 }
