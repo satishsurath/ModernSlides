@@ -539,7 +539,7 @@ def cmd_verify(args) -> int:
     for name in names:
         url = f"{PUBLIC_ORIGIN}/view/{name}/{name}.json"
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "slides-verify/1 (+https://slides.sati.sh)"}), timeout=20) as r:
                 live = hashlib.sha256(r.read()).hexdigest()
         except urllib.error.URLError as exc:
             print(f"FAIL {name}: {exc}")
