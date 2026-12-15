@@ -8286,7 +8286,7 @@ async function sendPublishedDeck(name) {
 async function publishDeck() {
   setPublishError('');
 
-  if (location.protocol !== 'https:') {
+  if (!window.isSecureContext) {
     setPublishError(
       'Publishing is available only when ModernSlides is running from this website over HTTPS.'
     );
@@ -8326,7 +8326,7 @@ async function publishDeck() {
      * login.php notices that and immediately closes itself, so this
      * remains quick.
      */
-    if (!state.publishAuthenticated) {
+    if (!state.publishAuthenticated && !window.MODERNSLIDES_LOCAL_PUBLISHER) {
       await authorizePublishing();
       state.publishAuthenticated = true;
     }

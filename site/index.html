@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slides · Satish Surath</title>
+<meta name="description" content="Published slide decks by Satish Surath.">
+<style>
+:root{--bg:#f7f6f2;--fg:#1c1c1a;--muted:#6b6a64;--card:#fff;--line:#e4e2da;--accent:#2f5d50}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#9a9890;--card:#1d1d1b;--line:#2c2b28;--accent:#8cc7b3}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Inter",system-ui,-apple-system,sans-serif}
+header{max-width:1080px;margin:0 auto;padding:56px 24px 24px}h1{font-size:32px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0}.bar{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+main{max-width:1080px;margin:0 auto;padding:8px 24px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:19px;margin:0;line-height:1.3}.card h2 a{color:inherit;text-decoration:none}.card h2 a:hover{color:var(--accent)}
+.meta{color:var(--muted);font-size:14px}.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:14px;background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.primary:hover{opacity:.9;color:var(--bg)}.empty{color:var(--muted);grid-column:1/-1;padding:40px 0}
+.local{background:#fff4d6;color:#5a4300;border-radius:10px;padding:10px 14px;margin-top:16px;font-size:14px}
+@media (prefers-color-scheme:dark){.local{background:#3a3014;color:#f3dc9a}}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+</style></head>
+<body><header><h1>Slides</h1><p class="sub">0 published decks</p>
+<div class="bar"><input id="q" type="search" placeholder="Search decks" aria-label="Search decks"></div></header>
+<main><p class="empty">No published decks yet.</p></main><script>
+const q = document.getElementById('q');
+q && q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(c => { c.hidden = term && !c.dataset.search.includes(term); });
+});
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy link', 1200); } catch {}
+}));
+</script></body></html>
